@@ -1,0 +1,17 @@
+# Python 3.11.4
+
+gym==0.26.2
+gym-super-mario-bros==7.4.0
+gymnasium==0.29.1
+matplotlib==3.7.3
+nes-py==8.2.1
+numpy==1.26.1
+opencv-python==4.8.0.76
+pygame==2.5.2
+pyglet==1.5.0
+tqdm==4.66.1
+stable-baselines3==2.1.0
+tensorboard==2.14.0
+tensorboard-data-server==0.7.1
+torch==2.1.0
+Shimmy==1.1.0
