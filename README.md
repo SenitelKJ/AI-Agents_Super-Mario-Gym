@@ -1,4 +1,3 @@
-
 # Playing Super Mario Bros. with Rule-based & Reinforcement Learning Agents (AI)
 
 ## Overview
@@ -7,6 +6,8 @@ This Project seeks to compare the performance of a simple hand-implemented Rule-
 
 This Project is based upon Christian Kauten's `gym-super-mario-bros`, an "[OpenAI Gym](https://github.com/openai/gym) environment for Super Mario Bros. & Super Mario Bros. 2 (Lost Levels) on The Nintendo Entertainment System (NES) using [the nes-py emulator](https://github.com/Kautenja/nes-py)".
 
+&nbsp;
+
 ****Rule-Based Agent (RBA)****
 An RBA operates based on a predefined set of rules. Our approach to constructing the RBA was rooted in object detection. The primary goal was to recognize game elements such as enemies, pipes, blocks, floor gaps, and Mario himself, then make decisions based on their relative positions and characteristics. Objective detection was achieved by importing and reading object sprites with OpenCV, performing template matching, and calculating pixel distance within the observed space. We also supplemented decision-making, based on Mario’s x and y position within the world.
 
@@ -14,7 +15,7 @@ An RBA operates based on a predefined set of rules. Our approach to constructing
 ****Reinforcement Learning Agent (RLA)****
  In contrast to the RBA which followed hardcoded strategies based on object detection, our Reinforcement Learning Agent (RLA) was designed to adaptively learn optimal strategies through trial and error. We leveraged the Proximal Policy Optimization (PPO) algorithm, a popular reinforcement learning approach, courtesy of Stable Baselines3. The simplicity, and light resource consumption of PPO was preferred over DQN (briefly tested - and proved memory hungry due to buffer sizes). Moreover, we chose a convolutional neural network (CNN) policy, as it's ideally suited for image-based inputs such as the Super Mario game frames.
 
-
+&nbsp;
 
 ## Setup
 
@@ -28,6 +29,8 @@ Using CUDA +12.1
  (`pip3 install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu121`)
 Dev & Test Environment: Python 3.11.4
 
+&nbsp;
+
 ###  1. Rule-Based Agent (RBA)
 
 Run the RBA with the following command:
@@ -38,7 +41,7 @@ A Python process should begin running to demonstrate Mario attempting **'SuperMa
 
 Additional metrics (Total Reward, Score, Run, Level Completion) will appear in the Terminal.
 
-
+&nbsp;
 ### 2. Reinforcement-Learning Agent (RLA)
 
 #### 2.1 Run the RLA with the following command to begin Training at default settings:
@@ -75,6 +78,7 @@ python rl_agent.py --train [PATH_TO_MODEL]
   Requires an existing models folder.
   *Note: May overwrite existing Trained models within folder, if any.
 
+&nbsp;
 
 ## Tensorboard Stats (RLA) 
 
