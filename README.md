@@ -1,5 +1,5 @@
 
-# Training Rule-based & Reinforcement Learning Agents (AI) To Play Super Mario Bros.
+# Playing Super Mario Bros. with Rule-based & Reinforcement Learning Agents (AI)
 
 ## Overview
 
