@@ -8,16 +8,16 @@ This Project is based upon Christian Kauten's `gym-super-mario-bros`, an "[OpenA
 
 &nbsp;
 
-****Rule-Based Agent (RBA)****
+****Rule-Based Agent (RBA)****\
 An RBA operates based on a predefined set of rules. Our approach to constructing the RBA was rooted in object detection. The primary goal was to recognize game elements such as enemies, pipes, blocks, floor gaps, and Mario himself, then make decisions based on their relative positions and characteristics. Objective detection was achieved by importing and reading object sprites with OpenCV, performing template matching, and calculating pixel distance within the observed space. We also supplemented decision-making, based on Mario’s x and y position within the world.
 
-****Reinforcement Learning Agent (RLA)****
+****Reinforcement Learning Agent (RLA)****\
  In contrast to the RBA which followed hardcoded strategies based on object detection, our Reinforcement Learning Agent (RLA) was designed to adaptively learn optimal strategies through trial and error. We leveraged the Proximal Policy Optimization (PPO) algorithm, a popular reinforcement learning approach, courtesy of Stable Baselines3. The simplicity, and light resource consumption of PPO was preferred over DQN (briefly tested - and proved memory hungry due to buffer sizes). Moreover, we chose a convolutional neural network (CNN) policy, as it's ideally suited for image-based inputs such as the Super Mario game frames.
 
 
 &nbsp;
 
-****Summary of Performances****
+****Summary of Performances (RBA vs RLA)****\
 The RBA performs well for 'SuperMarioBros-v0'. This is expected, due to its specialized nature of object detection and level-specific decision making: After basic object detection was implemented, if Mario became “stuck” at a given x or y position, the RBA was given specific instructions (based on respective x or y positions) to execute certain actions to free himself.
 
 Despite the slight variance of each level, and occasionally getting stuck, the deterministic nature of the RBA successfully and consistently completed the first stage: Over 100 iterations, the RBA demonstrated a 90% success rate of completion, and a mean reward value of 3000, utilizing the default reward function of 'gym_super_mario_bros'.
