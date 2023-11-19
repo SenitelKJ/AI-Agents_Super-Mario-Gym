@@ -12,8 +12,14 @@ This Project is based upon Christian Kauten's `gym-super-mario-bros`, an "[OpenA
 ****Rule-Based Agent (RBA)****
 An RBA operates based on a predefined set of rules. Our approach to constructing the RBA was rooted in object detection. The primary goal was to recognize game elements such as enemies, pipes, blocks, floor gaps, and Mario himself, then make decisions based on their relative positions and characteristics. Objective detection was achieved by importing and reading object sprites with OpenCV, performing template matching, and calculating pixel distance within the observed space. We also supplemented decision-making, based on Mario’s x and y position within the world.
 
+![MARIO-RBA](https://github.com/SenitelKJ/gym-super-mario-bros-overview/assets/24694609/45baf567-1fae-4b77-8629-2dbecf0f1237)
+
+
 ****Reinforcement Learning Agent (RLA)****
  In contrast to the RBA which followed hardcoded strategies based on object detection, our Reinforcement Learning Agent (RLA) was designed to adaptively learn optimal strategies through trial and error. We leveraged the Proximal Policy Optimization (PPO) algorithm, a popular reinforcement learning approach, courtesy of Stable Baselines3. The simplicity, and light resource consumption of PPO was preferred over DQN (briefly tested - and proved memory hungry due to buffer sizes). Moreover, we chose a convolutional neural network (CNN) policy, as it's ideally suited for image-based inputs such as the Super Mario game frames.
+
+ ![MARIO-RLA](https://github.com/SenitelKJ/gym-super-mario-bros-overview/assets/24694609/fedcc4d7-8dc5-403f-b57d-266fb668f807)
+
 
 &nbsp;
 
@@ -24,8 +30,12 @@ Despite the slight variance of each level, and occasionally getting stuck, the d
 
 Conversely the RBA immediately fails to perform on any other stages due to the introduction of new objects (enemies and obstacles), and a lack of hardcoded level-specific guidance. Furthermore, The RBA scored a meager mean reward of 135 for 'SuperMarioBros-1-2-v0' and 249 for 'SuperMarioBros-1-1-v1', a decrease of 94% and 90% respectively against the mean reward of 2520 of 'SuperMarioBros-1-1-v0', over 50 non-training Iterations. In-game 'Score' reduced from a mean of 426 to 0 in both tests (-100%). Therefore, we conclude the RBA’s transfer learning ability, and performance on unseen levels, is essentially non-existent.
 
+![MARIO-RBA-2](https://github.com/SenitelKJ/gym-super-mario-bros-overview/assets/24694609/17c7fe04-2388-4c17-89af-eb7ed58ab56e)
+
 
 The RLA training was extensively tested with various preprocessing methods, hyperparameters and training length, but struggled to produce consistent and successful results until the RLA training model reached approximately ~8M (million) step intervals. Despite demonstrating occasional regression in performance, testing the trained model over 100 iterations shows a success rate of ~70%. Furthermore, the RLA achieved higher mean rewards on other stages, thus demonstrating it's superior ability for transfer learning, compared to the RBA.
+
+![MARIO-RLA-2](https://github.com/SenitelKJ/gym-super-mario-bros-overview/assets/24694609/7e2e024f-f3c9-4637-a65e-e4bb4fb76640)
 
 Various Training Methods & Hyperparameter adjustments for the RLA are listed below:
 ```
