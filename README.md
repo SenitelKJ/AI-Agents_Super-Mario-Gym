@@ -1,3 +1,4 @@
+
 # Playing Super Mario Bros. with Rule-based & Reinforcement Learning Agents (AI)
 
 ## Overview
@@ -11,9 +12,37 @@ This Project is based upon Christian Kauten's `gym-super-mario-bros`, an "[OpenA
 ****Rule-Based Agent (RBA)****
 An RBA operates based on a predefined set of rules. Our approach to constructing the RBA was rooted in object detection. The primary goal was to recognize game elements such as enemies, pipes, blocks, floor gaps, and Mario himself, then make decisions based on their relative positions and characteristics. Objective detection was achieved by importing and reading object sprites with OpenCV, performing template matching, and calculating pixel distance within the observed space. We also supplemented decision-making, based on Mario’s x and y position within the world.
 
-
 ****Reinforcement Learning Agent (RLA)****
  In contrast to the RBA which followed hardcoded strategies based on object detection, our Reinforcement Learning Agent (RLA) was designed to adaptively learn optimal strategies through trial and error. We leveraged the Proximal Policy Optimization (PPO) algorithm, a popular reinforcement learning approach, courtesy of Stable Baselines3. The simplicity, and light resource consumption of PPO was preferred over DQN (briefly tested - and proved memory hungry due to buffer sizes). Moreover, we chose a convolutional neural network (CNN) policy, as it's ideally suited for image-based inputs such as the Super Mario game frames.
+
+&nbsp;
+
+****Summary of Performances****
+The RBA performs well for 'SuperMarioBros-v0'. This is expected, due to its specialized nature of object detection and level-specific decision making: After basic object detection was implemented, if Mario became “stuck” at a given x or y position, the RBA was given specific instructions (based on respective x or y positions) to execute certain actions to free himself.
+
+Despite the slight variance of each level, and occasionally getting stuck, the deterministic nature of the RBA successfully and consistently completed the first stage: Over 100 iterations, the RBA demonstrated a 90% success rate of completion, and a mean reward value of 3000, utilizing the default reward function of 'gym_super_mario_bros'.
+
+Conversely the RBA immediately fails to perform on any other stages due to the introduction of new objects (enemies and obstacles), and a lack of hardcoded level-specific guidance. Furthermore, The RBA scored a meager mean reward of 135 for 'SuperMarioBros-1-2-v0' and 249 for 'SuperMarioBros-1-1-v1', a decrease of 94% and 90% respectively against the mean reward of 2520 of 'SuperMarioBros-1-1-v0', over 50 non-training Iterations. In-game 'Score' reduced from a mean of 426 to 0 in both tests (-100%). Therefore, we conclude the RBA’s transfer learning ability, and performance on unseen levels, is essentially non-existent.
+
+
+The RLA training was extensively tested with various preprocessing methods, hyperparameters and training length, but struggled to produce consistent and successful results until the RLA training model reached approximately ~8M (million) step intervals. Despite demonstrating occasional regression in performance, testing the trained model over 100 iterations shows a success rate of ~70%. Furthermore, the RLA achieved higher mean rewards on other stages, thus demonstrating it's superior ability for transfer learning, compared to the RBA.
+
+Various Training Methods & Hyperparameter adjustments for the RLA are listed below:
+```
+1. Training at different 'Learning_rate' + sequential training at different rates (e.g. 1M at
+0.00001, then at 0.00001)
+2. Training at various 'Total_timesteps' lengths: 100K, 500K, 1M, 5M Steps.
+3. Training with Entropy Bonus ('ent_coef=0.01' ) to mitigate local optima problems.
+4. Training with and without 'gamma' and 'gae_lambda' adjustments.
+5. Training with different Action Spaces ('RIGHT_ONLY' vs 'SIMPLE_MOVEMENT').
+6. Training with and without Framing Skipping.
+7. Training with Custom Reward Wrapper (e.g. Rolling Rewards + Bonus for Touching Flag)
+8. Training with and without Observed Space Resizing.
+9. Training on SuperMarioBros-v3, then on SuperMarioBros-v0.
+10. Training on SuperMarioBros-1-1-v0, then on another stage.
+11. Training with 'MlpPolicy' instead of 'CnnPolicy'.
+12. Training with DQN briefly instead. 
+```
 
 &nbsp;
 
